@@ -1,75 +1,68 @@
-# To-Do List Application
+# To-Do List com arquivos binários
 
-## Project Description
-This is a simple To-Do List application developed in Java with a web-based frontend. It allows users to register, log in, and manage their tasks, including adding, listing, editing, marking as complete/incomplete, and deleting tasks. The application utilizes a custom binary file-based persistence mechanism for storing user and task data.
+**Português** · [English](README.en.md)
 
-## Features
-*   User Registration and Login.
-*   Add new tasks with description and due date.
-*   List all tasks for a user.
-*   Filter tasks by status (all, pending, completed).
-*   Mark tasks as complete or incomplete.
-*   Edit task descriptions.
-*   Delete tasks.
-*   Data persistence using binary files.
+Lista de tarefas web com servidor em Java puro, que guarda usuários e tarefas em arquivos binários próprios em vez de um banco de dados.
 
-## Technologies Used
-*   **Backend**: Java (JDK 11+)
-    *   `com.sun.net.httpserver`: For creating a lightweight HTTP server.
-*   **Frontend**: HTML, CSS, JavaScript
-    *   Responsive design for various screen sizes.
-    *   Dynamic content updates without page reloads.
+![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
-## Architecture
-The application follows a client-server architecture:
+## Funcionalidades
 
-*   **Server (Java)**: Handles all business logic, API requests, and data persistence. It serves the static frontend files (HTML, CSS, JS) and exposes REST-like API endpoints for user authentication and task management.
-*   **Client (Web Browser)**: The frontend is a single-page application (SPA) built with HTML, CSS, and JavaScript. It interacts with the Java backend via HTTP requests to perform operations.
+- Cadastro e login de usuários
+- Criação de tarefas com descrição e data limite
+- Edição, conclusão e exclusão de tarefas
+- Filtro por todas, pendentes ou concluídas
 
-### Data Persistence
-User and task data are stored in custom binary files (`files/usuarios.bin` and `files/tarefas.bin`). The `DAO` (Data Access Object) classes (`UsuarioDAO.java` and `TarefaDAO.java`) manage reading from and writing to these binary files directly. This approach provides a lightweight persistence solution without relying on external databases.
+## Tecnologias
 
-## Setup and Installation
+| Camada | Escolha |
+|---|---|
+| Back-end | Java 11+, com `com.sun.net.httpserver` |
+| Front-end | HTML, CSS e JavaScript |
+| Persistência | Arquivos binários, com o padrão DAO |
 
-### Prerequisites
-*   Java Development Kit (JDK) 11 or higher.
+## Como executar
 
-### Steps
-1.  **Clone the repository** (or extract the provided archive):
-    ```bash
-    # Assuming the project is extracted to /home/ubuntu/project/memoria-secundaria-todo-list
-    cd /home/ubuntu/project/memoria-secundaria-todo-list
-    ```
-2.  **Compile the Java source code**:
-    ```bash
-    javac -d out logic/**/*.java
-    ```
-3.  **Run the application**:
-    ```bash
-    java -cp out logic.Main
-    ```
-    This will start the Java backend server and attempt to open the web frontend in your default browser at `http://localhost:8080/view/index.html`.
+```bash
+git clone https://github.com/maria-brito15/todolist-bin.git
+cd todolist-bin
+```
 
-## Usage
+```bash
+javac -d out $(find logic -name "*.java")
+java -cp out logic.Main
+```
 
-1.  **Access the application**: Open your web browser and navigate to `http://localhost:8080/view/index.html`.
-2.  **Register/Login**: On the initial screen, you can either register a new account or log in with existing credentials.
-3.  **Manage Tasks**: After logging in, you can:
-    *   Add new tasks by entering a description and an optional due date.
-    *   View your tasks, filter them by status.
-    *   Click on a task to mark it as complete/incomplete.
-    *   Edit a task's description.
-    *   Delete a task.
+O programa tenta abrir o navegador em `http://localhost:8080/view/index.html`.
 
-## API Endpoints
-The backend server exposes the following API endpoints:
+## Estrutura do projeto
 
-| Endpoint                | Method | Purpose                            |
-| :---------------------- | :----- | :--------------------------------- |
-| `/api/register`         | `POST` | Create a new user account          |
-| `/api/login`            | `POST` | Authenticate an existing user      |
-| `/api/tarefas`          | `GET`  | List all tasks for a specific user |
-| `/api/tarefas`          | `POST` | Create a new task                  |
-| `/api/tarefas/concluir` | `POST` | Toggle a task's completion status  |
-| `/api/tarefas/editar`   | `POST` | Update the description of a task   |
-| `/api/tarefas/deletar`  | `POST` | Logically delete a task            |                                                                                                                                          
+```
+logic/
+├── Main.java     # inicia o servidor e abre o navegador
+├── Server.java   # rotas HTTP e arquivos estáticos
+├── dao/          # leitura e gravação dos arquivos binários
+├── model/        # Usuario e Tarefa
+└── util/         # entrada e saída binária
+view/             # interface web
+files/            # usuarios.bin e tarefas.bin
+```
+
+## API
+
+| Método | Rota | Descrição |
+|---|---|---|
+| `POST` | `/api/register` | Cria um usuário |
+| `POST` | `/api/login` | Autentica um usuário |
+| `GET` | `/api/tarefas` | Lista as tarefas de um usuário |
+| `POST` | `/api/tarefas` | Cria uma tarefa |
+| `POST` | `/api/tarefas/concluir` | Alterna entre concluída e pendente |
+| `POST` | `/api/tarefas/editar` | Altera a descrição |
+| `POST` | `/api/tarefas/deletar` | Marca a tarefa como excluída |
+
+---
+
+Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
